@@ -64,6 +64,16 @@ How the games handle multiple players:
 - **Tanks!** — solo is the level-clearing campaign it always was; with two
   or more players it becomes a free-for-all deathmatch where everyone drives
   at once and the most kills in 90 seconds wins.
+- **Coup** — the bluffing card game, 2-10 players. The TV is the table:
+  the treasury, the court deck, every face-up (lost) influence, a reference
+  sheet of each character's action and counteraction, and the table talk.
+  Each phone holds that player's influences and coins, and lights up with
+  Challenge / Block / Allow whenever they're allowed to call someone out.
+  A response window closes after 20 seconds of silence, which counts as
+  allowing it. `/watch` mirrors the table but never a hand. Rules live in
+  `src/screen/games/coup/rules.ts` and are tested by
+  `node tools/coup-rules-test.mts`; `tools/mock-phone/coup.mjs` plays full
+  games with real phone pages.
 
 Bowling is a real 3D scene (three.js): a regulation-dimension lane with
 gutters, pin deck, pit, masking units and neighbouring lanes, Miis rebuilt

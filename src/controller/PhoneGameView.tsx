@@ -54,7 +54,7 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
       {view.note && <p className="phone-view-note">{view.note}</p>}
 
       {view.cards && view.cards.length > 0 && (
-        <div className="phone-view-hand">
+        <div className={`phone-view-hand${view.cardStyle === "tall" ? " is-tall" : ""}`}>
           {view.cards.map((card) => (
             <button
               key={card.id}

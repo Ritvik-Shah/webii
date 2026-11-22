@@ -107,6 +107,26 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
+.phone-view-hand.is-tall .phone-card {
+  flex: 1 1 0;
+  max-width: 160px;
+  min-height: 190px;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: pre-line;
+  border-radius: 14px;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.25));
+}
+
+/* Three or four cards (an Exchange) go two to a row, so a long name like
+   "Ambassador" still fits on one line. */
+.phone-view-hand.is-tall:has(> :nth-child(3)) .phone-card {
+  flex: 0 0 calc(50% - 4px);
+  max-width: none;
+  min-height: 120px;
+}
+
 .phone-card.is-dead {
   opacity: 0.34;
   border-color: rgba(255, 255, 255, 0.3);

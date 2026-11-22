@@ -1,0 +1,518 @@
+/* Coup: a candle-lit council table. Wine felt, gold trim, the reference
+   sheet on the left like the card everyone keeps glancing at, table talk on
+   the right. */
+
+.coup-root {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 23vw) 1fr minmax(220px, 19vw);
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+  padding: 14px 16px 10px;
+  background: radial-gradient(ellipse at 50% 40%, #3a1a22 0%, #1b0b10 62%, #0d0508 100%);
+  color: #f6ead2;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.coup-root h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8c26a;
+  margin: 0 0 8px;
+}
+
+/* ---------- reference sheet ---------- */
+
+.coup-sheet,
+.coup-log {
+  background: linear-gradient(180deg, rgba(255, 240, 210, 0.08), rgba(255, 240, 210, 0.03));
+  border: 1px solid rgba(232, 194, 106, 0.35);
+  border-radius: 14px;
+  padding: 12px 12px 10px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4);
+}
+
+.coup-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.66rem, 0.78vw, 0.82rem);
+  line-height: 1.25;
+}
+
+.coup-sheet th {
+  text-align: left;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(246, 234, 210, 0.6);
+  padding: 0 4px 6px;
+}
+
+.coup-sheet td {
+  padding: 6px 4px;
+  border-top: 1px solid rgba(232, 194, 106, 0.16);
+  vertical-align: middle;
+}
+
+.coup-sheet tr.is-general td {
+  color: rgba(246, 234, 210, 0.8);
+}
+
+.coup-chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.92em;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.coup-chip.is-general {
+  background: transparent;
+  border-style: dashed;
+  color: rgba(246, 234, 210, 0.75);
+}
+
+.coup-sheet-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.72rem;
+  color: rgba(246, 234, 210, 0.6);
+}
+
+/* ---------- table ---------- */
+
+.coup-felt-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+
+.coup-banner {
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(232, 194, 106, 0.25);
+  min-height: 64px;
+}
+
+.coup-banner.is-live {
+  border-color: #e8c26a;
+  box-shadow: 0 0 22px rgba(232, 194, 106, 0.25);
+}
+
+.coup-banner-head {
+  font-family: Georgia, serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  color: #fff3d6;
+}
+
+.coup-banner-detail {
+  margin-top: 4px;
+  font-size: 1rem;
+  color: #e8c26a;
+}
+
+.coup-banner-challenge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.coup-banner-challenge.is-honest {
+  background: #2f7d4a;
+}
+
+.coup-banner-challenge.is-bluff {
+  background: #b23240;
+}
+
+.coup-banner-wait {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: rgba(246, 234, 210, 0.8);
+}
+
+.coup-timer {
+  display: inline-block;
+  margin-left: 10px;
+  min-width: 38px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e8c26a;
+  color: #2a1208;
+  font-weight: 900;
+}
+
+.coup-felt {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 45%, #7a1f2e 0%, #5a1421 55%, #3d0d17 100%);
+  border: 14px solid #5b3a1c;
+  box-shadow:
+    0 0 0 3px #c9a24e,
+    inset 0 0 60px rgba(0, 0, 0, 0.55),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+  margin: 0 4%;
+}
+
+.coup-centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: clamp(10px, 1.4vw, 24px);
+  align-items: flex-end;
+}
+
+.coup-pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.coup-pile-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(246, 234, 210, 0.75);
+  white-space: nowrap;
+}
+
+.coup-pile-label strong {
+  color: #ffe08a;
+  font-size: 1.1rem;
+}
+
+/* The treasury: a little heap of gold. */
+.coup-bank {
+  position: relative;
+  width: 104px;
+  height: 84px;
+}
+
+.coup-coin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0%, #f0c43c 40%, #b8861b 100%);
+  border: 1px solid #8a5f0e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  vertical-align: -3px;
+}
+
+.coup-coin.is-stack {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  left: calc(50% - 15px + var(--x) * 17px);
+  bottom: calc(var(--y) * 14px);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.55);
+}
+
+.coup-coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #ffe08a;
+}
+
+/* ---------- cards ---------- */
+
+.coup-card {
+  width: 52px;
+  height: 74px;
+  border-radius: 7px;
+  flex: 0 0 auto;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.coup-card.is-small {
+  width: 38px;
+  height: 54px;
+}
+
+.coup-card.is-back {
+  background:
+    repeating-linear-gradient(45deg, rgba(232, 194, 106, 0.25) 0 4px, transparent 4px 9px),
+    linear-gradient(160deg, #2b2d55, #14152e);
+  border: 2px solid #c9a24e;
+}
+
+.coup-card.is-face {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.35) 0 16%, transparent 17%),
+    linear-gradient(170deg, var(--card), color-mix(in srgb, var(--card) 55%, #000));
+  border: 2px solid #f1dba2;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.coup-card.is-small.is-face {
+  font-size: 0.45rem;
+  padding-bottom: 4px;
+}
+
+.coup-deck {
+  position: relative;
+  width: 64px;
+  height: 84px;
+}
+
+.coup-deck .coup-card {
+  position: absolute;
+  left: calc(var(--i) * 2px);
+  top: calc(var(--i) * -2px);
+}
+
+.coup-discard {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  width: clamp(110px, 10vw, 160px);
+  min-height: 84px;
+  align-content: flex-end;
+}
+
+.coup-discard-empty {
+  align-self: center;
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 18px 6px;
+  border: 2px dashed rgba(246, 234, 210, 0.3);
+  border-radius: 8px;
+  color: rgba(246, 234, 210, 0.55);
+}
+
+.coup-discard-slot {
+  transform: rotate(calc((var(--i) - var(--n) / 2) * 3deg));
+}
+
+/* ---------- seats ---------- */
+
+.coup-seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s ease;
+}
+
+.coup-seat-cards {
+  display: flex;
+  gap: 6px;
+}
+
+.coup-lost {
+  position: relative;
+  filter: grayscale(0.35) brightness(0.85);
+}
+
+.coup-lost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(45deg, transparent 46%, rgba(255, 80, 80, 0.9) 47% 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, rgba(255, 80, 80, 0.9) 47% 53%, transparent 54%);
+  border-radius: 7px;
+}
+
+.coup-seat-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: rgba(12, 4, 6, 0.8);
+  border: 2px solid rgba(232, 194, 106, 0.35);
+  min-width: 150px;
+}
+
+.coup-seat-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.coup-seat-name {
+  font-weight: 800;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.coup-seat-out {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ff8a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.coup-seat.is-turn .coup-seat-plate {
+  border-color: #ffd866;
+  box-shadow: 0 0 18px rgba(255, 216, 102, 0.6);
+  background: #3b260b;
+}
+
+.coup-seat.is-turn {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.coup-seat.is-target .coup-seat-plate {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 16px rgba(255, 107, 107, 0.55);
+}
+
+.coup-seat.is-blocker .coup-seat-plate {
+  border-color: #6bc1ff;
+  box-shadow: 0 0 16px rgba(107, 193, 255, 0.55);
+}
+
+.coup-seat.is-out {
+  opacity: 0.5;
+}
+
+.coup-seat.is-winner .coup-seat-plate {
+  border-color: #ffd866;
+  background: #5a3d0a;
+}
+
+.coup-seat-tag {
+  position: absolute;
+  bottom: -20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(232, 194, 106, 0.9);
+  color: #2a1208;
+  animation: coup-pulse 1s ease-in-out infinite;
+}
+
+.coup-seat-tag.is-hot {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+@keyframes coup-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- log ---------- */
+
+.coup-log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  font-size: 0.84rem;
+}
+
+.coup-log li {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 3px solid rgba(232, 194, 106, 0.5);
+}
+
+.coup-log li:first-child {
+  background: rgba(232, 194, 106, 0.18);
+  border-left-color: #ffd866;
+}
+
+.coup-log li:nth-child(n + 5) {
+  opacity: 0.6;
+}
+
+.coup-legend {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.72rem;
+}
+
+.coup-hint-bar {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(246, 234, 210, 0.55);
+}
+
+/* ---------- end ---------- */
+
+.coup-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 3, 5, 0.72);
+  z-index: 20;
+}
+
+.coup-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 48px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #4a1a24, #2a0d14);
+  border: 2px solid #e8c26a;
+  text-align: center;
+}
+
+.coup-final h2 {
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.coup-hint {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}

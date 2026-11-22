@@ -29,6 +29,7 @@ import {
   type PokerMirrorState,
   type UnoMirrorState,
 } from "./games/MirrorViews";
+import { CoupTable, type CoupTableState } from "./games/coup/CoupTable";
 import type { IslandSnapshot } from "./games/island/IslandView";
 import { FishingSpectator } from "./games/fishing/FishingSpectator";
 import type { FishingSnapshot } from "./games/fishing/Fishing";
@@ -160,6 +161,10 @@ export function SpectatorApp() {
       return <UnoMirror state={snapshot.state as UnoMirrorState} />;
     }
 
+    if (snapshot?.view === "game:coup") {
+      return <CoupTable state={snapshot.state as CoupTableState} spectating />;
+    }
+
     if (snapshot?.view === "game:poker") {
       return <PokerMirror state={snapshot.state as PokerMirrorState} />;
     }
@@ -244,7 +249,9 @@ export function SpectatorApp() {
   return (
     <>
       {content}
-      {cursors.map((point) => (
+      {/* Coup is played entirely on the phones, but their motion stream keeps
+          running underneath -- so the cursors would just wander over the table. */}
+      {snapshot?.view !== "game:coup" && cursors.map((point) => (
         <Cursor
           key={point.player}
           x={point.x}

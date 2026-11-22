@@ -173,6 +173,9 @@ export interface PhoneView {
   /** Shown large and calm -- "waiting for the others", a dealt result. */
   note?: string;
   cards?: PhoneCard[];
+  /** "tall" draws the hand as big portrait cards -- for games where you hold
+   * two or three named cards rather than a fan of numbers. */
+  cardStyle?: "tall";
   actions?: PhoneAction[];
   choices?: PhoneChoice[];
   input?: PhoneInput;

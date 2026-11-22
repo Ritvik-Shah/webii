@@ -39,7 +39,20 @@ node tools/mock-phone/fishing.mjs https://webii.ritvikshah.workers.dev
 SHOTS=1 node tools/mock-phone/fishing.mjs   # also writes screenshots
 ```
 
-`phone.mjs` is the phone itself, shared by both. `island.mjs` covers a
+`coup.mjs` seats several phones and a `/watch` screen and plays whole games
+of Coup, each phone deciding from nothing but its own screen:
+
+```sh
+node tools/mock-phone/coup.mjs http://localhost:4173 4 2   # 4 players, 2 games
+```
+
+Against the local runtime, use `npm run build && npx vite preview` rather
+than `npm run dev`: several phones each streaming pointer + motion at 30 Hz
+back the dev room up until a button press takes seconds. For the same
+reason the harness drops the phones' motion stream (Coup never reads it)
+and sends the pointer for Mii Select straight down each phone's socket.
+
+`phone.mjs` is the phone itself, shared by all of them. `island.mjs` covers a
 menu-and-taps channel; `fishing.mjs` covers a motion one, and plays a fish
 all the way from the cast to the net.
 

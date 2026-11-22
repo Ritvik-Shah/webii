@@ -20,6 +20,7 @@ import { Charge } from "./games/Charge";
 import { Fishing } from "./games/fishing/Fishing";
 import { Uno } from "./games/uno/Uno";
 import { Poker } from "./games/poker/Poker";
+import { Coup } from "./games/coup/Coup";
 import { Quiplash } from "./games/party/Quiplash";
 import { Fibbage } from "./games/party/Fibbage";
 import { FakinIt } from "./games/party/FakinIt";
@@ -46,6 +47,7 @@ const GAME_SCREENS: Record<string, ComponentType<GameProps>> = {
   fishing: Fishing,
   uno: Uno,
   poker: Poker,
+  coup: Coup,
   quiplash: Quiplash,
   fibbage: Fibbage,
   fakinit: FakinIt,

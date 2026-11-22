@@ -55,6 +55,11 @@ export function usePointerGrid(
     // until the next real pointer reading comes in (within ~33ms).
     hoveredIndexRef.current = null;
     setHoveredIndex(null);
+    // A new player taking the cursor must not inherit the last one's held A.
+    // Their release arrives after the pick has already handed over, gets
+    // filtered out as someone else's input, and would otherwise leave A
+    // "down" -- swallowing the next player's first press.
+    aDownRef.current = false;
 
     function indexForScreenPercent(xPercent: number, yPercent: number): number | null {
       const grid = gridRef.current;

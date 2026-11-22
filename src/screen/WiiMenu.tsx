@@ -24,7 +24,7 @@ export interface WiiMenuSnapshot {
 }
 
 const GRID_COLS = 5;
-const GRID_ROWS = 3;
+const GRID_ROWS = 4;
 
 export function WiiMenu({ subscribe, onLaunch, hostPlayer, spectating = false, snapshot, onSnapshot }: WiiMenuProps) {
   const [launchingIndex, setLaunchingIndex] = useState<number | null>(null);

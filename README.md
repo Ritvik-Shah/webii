@@ -98,6 +98,35 @@ How the games handle multiple players:
   plays real rounds through real phone pages and a `/watch` mirror, and
   measures thumb-to-mirror latency.
 
+- **Lifetimes** — an original life sim for 2-10 players, lived side by side a
+  year at a time (from birth, or from 18). The TV shows everyone's card
+  (age, job, stats, money, badges) and the town's news; each phone holds
+  that player's menus: activities, jobs, school, crime, the shop, and every
+  other player.
+  - **Years** turn when a majority of the living tap Ready. Everyone gets a
+    few actions a year; unanswered invites lapse and unanswered events take
+    their safe option.
+  - **Doing things together** is a request the other player accepts or turns
+    down on their own phone: be friends, hang out, gym / martial arts /
+    meditate / walk / study / volunteer / club / vacation together, a $1,000
+    coin flip, a heist, buying or giving your things, dating, proposing,
+    marrying, starting a family. Some things just happen: compliments,
+    insults, gifts, and fights (the victim may press charges).
+  - **Crime and the law:** get caught and you're held until the year's end;
+    anyone can post bail; inmates can break out alone or together. Trials
+    happen when the year turns.
+  - **Jobs with powers:** police arrest anyone who's wanted, lawyers defend
+    or prosecute (and a lawyer promoted to Judge decides trials on their
+    phone), doctors treat, trainers train, teachers tutor.
+  - When everyone has died, the TV ranks the lives by happiness, wealth,
+    years lived, friends and family, karma and achievements.
+
+  The rules are pure (`src/screen/games/life/rules.ts`) and tested by
+  `node tools/life-rules-test.mts`: scripted scenarios for each interaction,
+  then hundreds of random multiplayer lives with invariants checked after
+  every action. `tools/mock-phone/life.mjs` plays real games through real
+  phone pages and a `/watch` mirror.
+
 ### Keeping it snappy across devices
 
 Everything goes through one room, so the less each device sends, the less

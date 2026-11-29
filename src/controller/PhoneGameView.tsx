@@ -52,9 +52,9 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
 
       {view.title && <h1 className="phone-view-title">{view.title}</h1>}
       {view.subtitle && <p className="phone-view-subtitle">{view.subtitle}</p>}
-      {view.pad?.stats && view.pad.stats.length > 0 && (
+      {(view.stats ?? view.pad?.stats ?? []).length > 0 && (
         <div className="phone-pad-stats">
-          {view.pad.stats.map((stat) => (
+          {(view.stats ?? view.pad?.stats ?? []).map((stat) => (
             <span key={stat.label} className="phone-pad-stat">
               <small>{stat.label}</small>
               <strong>{stat.value}</strong>

@@ -220,6 +220,8 @@ export interface PhoneView {
    * nothing reads them, and with a full room that traffic is what makes
    * everyone's input and the /watch mirror lag. */
   pointer?: boolean;
+  /** Short facts shown as chips under the title: stats, money, energy. */
+  stats?: { label: string; value: string }[];
   /** Thumbstick plus face buttons; drawn under everything else. */
   pad?: PhonePad;
   /** Dims the whole view: it is somebody else's turn. */

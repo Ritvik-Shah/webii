@@ -31,6 +31,7 @@ import {
 } from "./games/MirrorViews";
 import { CoupTable, type CoupTableState } from "./games/coup/CoupTable";
 import { CopsSpectator } from "./games/cops/CopsSpectator";
+import { LifeTable, type LifeTableState } from "./games/life/LifeTable";
 import { COPS_FRAME_VIEW, type FrameSnapshot as CopsFrame, type FullSnapshot as CopsFull } from "./games/cops/wire";
 import type { IslandSnapshot } from "./games/island/IslandView";
 import { FishingSpectator } from "./games/fishing/FishingSpectator";
@@ -170,6 +171,10 @@ export function SpectatorApp() {
       return <CoupTable state={snapshot.state as CoupTableState} spectating />;
     }
 
+    if (snapshot?.view === "game:life") {
+      return <LifeTable state={snapshot.state as LifeTableState} spectating />;
+    }
+
     if (snapshot?.view === "game:cops" && (snapshot.state as CopsFull)?.kind === "full") {
       return <CopsSpectator full={snapshot.state as CopsFull} frame={copsFrame} />;
     }
@@ -258,9 +263,9 @@ export function SpectatorApp() {
   return (
     <>
       {content}
-      {/* Coup and Cops & Robbers are played on the phones' own screens, so a
+      {/* Coup, Cops & Robbers and Lifetimes are played on the phones' own screens, so a
           pointer would only wander over the table. */}
-      {snapshot?.view !== "game:coup" && snapshot?.view !== "game:cops" && cursors.map((point) => (
+      {!["game:coup", "game:cops", "game:life"].includes(snapshot?.view ?? "") && cursors.map((point) => (
         <Cursor
           key={point.player}
           x={point.x}

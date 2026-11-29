@@ -56,6 +56,14 @@ the mirror:
 node tools/mock-phone/cops.mjs http://localhost:4173 6 2 5   # 6 players, 2 rounds, 5 minutes
 ```
 
+`life.mjs` plays Lifetimes with players who each have a plan (a romantic,
+a would-be lawyer, a criminal, a cop), reading only their own phone and
+tapping through its menus; then everyone ages up to the end:
+
+```sh
+node tools/mock-phone/life.mjs http://localhost:4173 5 30   # 5 players, 30 played years
+```
+
 Against the local runtime, use `npm run build && npx vite preview` rather
 than `npm run dev`: several phones each streaming pointer + motion at 30 Hz
 back the dev room up until a button press takes seconds. For the same

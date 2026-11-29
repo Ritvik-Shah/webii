@@ -17,6 +17,7 @@ export const CHANNELS: Channel[] = [
   { id: "poker", title: "Poker", accent: "#1d5b46", status: "ready" },
   { id: "coup", title: "Coup", accent: "#8a1f33", status: "ready" },
   { id: "cops", title: "Cops & Robbers", accent: "#2f6fe0", status: "ready" },
+  { id: "life", title: "Lifetimes", accent: "#e0912f", status: "ready" },
   { id: "quiplash", title: "Quiplash", accent: "#6b4fd6", status: "ready" },
   { id: "fibbage", title: "Fibbage", accent: "#c43bb0", status: "ready" },
   { id: "fakinit", title: "Fakin' It", accent: "#e07a3b", status: "ready" },

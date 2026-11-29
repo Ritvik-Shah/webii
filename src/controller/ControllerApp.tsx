@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import type { AssignedMessage, PhoneView, PresenceMessage, RemovedMessage, ScreenMessage, TurnMessage } from "../../shared/protocol";
 import { CLOSE_REMOVED, CLOSE_ROOM_FULL, MAX_PLAYERS, isAssigned, isPhoneView, isPresence, isRemoved } from "../../shared/protocol";
@@ -8,6 +8,42 @@ import { useMotionStream } from "./useMotionStream";
 import PermissionGate from "./PermissionGate";
 import PhoneGameView from "./PhoneGameView";
 import Wiimote from "./Wiimote";
+import LaptopLayout from "./LaptopLayout";
+
+const LAPTOP_QUERY = "(pointer: fine) and (min-width: 900px)";
+
+/**
+ * A laptop gets the table beside its controller. Detected from a wide
+ * screen with a mouse; `?laptop=1` / `?laptop=0` force it either way, and
+ * the "Phone layout" button remembers the choice for this tab.
+ */
+function useLaptopMode(): [boolean, () => void] {
+  const forced = new URLSearchParams(window.location.search).get("laptop");
+  const [wide, setWide] = useState(() => window.matchMedia(LAPTOP_QUERY).matches);
+  const [declined, setDeclined] = useState(() => {
+    try {
+      return sessionStorage.getItem("webii-layout") === "phone";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    const query = window.matchMedia(LAPTOP_QUERY);
+    const update = () => setWide(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const decline = useCallback(() => {
+    setDeclined(true);
+    try {
+      sessionStorage.setItem("webii-layout", "phone");
+    } catch {
+      // Storage unavailable: it just won't be remembered.
+    }
+  }, []);
+  const on = forced === "1" ? true : forced === "0" ? false : wide && !declined;
+  return [on, decline];
+}
 
 /**
  * Remember the slot this phone was given, so a dropped connection reclaims
@@ -43,6 +79,7 @@ export default function ControllerApp() {
   // When a card or party game is running, the host drives what this phone
   // shows; a null view hands it back to the ordinary remote.
   const [phoneView, setPhoneView] = useState<PhoneView | null>(null);
+  const [laptop, declineLaptop] = useLaptopMode();
 
   const onMessage = useCallback(
     (msg: PresenceMessage | AssignedMessage | RemovedMessage | ScreenMessage) => {
@@ -123,7 +160,7 @@ export default function ControllerApp() {
   }, [recenter, send]);
 
   if (permission !== "granted") {
-    return <PermissionGate onGranted={() => setPermission("granted")} />;
+    return <PermissionGate onGranted={() => setPermission("granted")} laptop={laptop} />;
   }
 
   if (removed) {
@@ -147,11 +184,9 @@ export default function ControllerApp() {
     );
   }
 
-  if (phoneView) {
-    return <PhoneGameView view={phoneView} send={send} roomCode={roomCode} player={player} />;
-  }
-
-  return (
+  const controller = phoneView ? (
+    <PhoneGameView view={phoneView} send={send} roomCode={roomCode} player={player} tableShown={laptop} />
+  ) : (
     <Wiimote
       connected={connected}
       screenConnected={presence?.screenConnected ?? false}
@@ -162,4 +197,13 @@ export default function ControllerApp() {
       onRecenter={handleRecenter}
     />
   );
+
+  if (laptop) {
+    return (
+      <LaptopLayout roomCode={roomCode} send={send} pointing={!phoneView || !!phoneView.pointer} onPhoneLayout={declineLaptop}>
+        {controller}
+      </LaptopLayout>
+    );
+  }
+  return controller;
 }

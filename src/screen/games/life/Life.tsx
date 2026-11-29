@@ -9,7 +9,7 @@ function nameOf(info: GameProps["players"][number]) {
   return info.mii.name || `Player ${info.player}`;
 }
 
-export function Life({ send, subscribe, onExit, players, publish }: GameProps) {
+export function Life({ send, subscribe, onExit, players, publish, spectators }: GameProps) {
   const [state, setState] = useState<LifeState>(() => newLife(players.map(nameOf), Math.random, 18));
   const [navs, setNavs] = useState<Record<number, Nav>>({});
   const stateRef = useRef(state);
@@ -118,7 +118,9 @@ export function Life({ send, subscribe, onExit, players, publish }: GameProps) {
   const table: LifeTableState = useMemo(() => ({ players, life: publicView(state), hostName }), [players, state, hostName]);
   useEffect(() => {
     publish(table);
-  }, [table, publish]);
+    // A new viewer (a /watch screen, or a phone opening its Table tab)
+    // gets the table straight away rather than at the next heartbeat.
+  }, [table, publish, spectators]);
   useEffect(() => {
     const beat = window.setInterval(() => publish(table), 2000);
     return () => window.clearInterval(beat);

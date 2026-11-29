@@ -356,3 +356,116 @@
   opacity: 0.85;
   margin-top: 2px;
 }
+
+/* ---------- Tabs: your cards / the table / a cheat sheet ---------- */
+
+.phone-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.phone-tab {
+  flex: 1 1 0;
+  min-height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  color: #c9d3e8;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.phone-tab.is-on {
+  background: #f4f8ff;
+  color: #101828;
+}
+
+/* Something to answer on the main view while you're reading another tab. */
+.phone-tab.is-calling {
+  background: #f5b800;
+  color: #101828;
+  animation: phone-tab-call 1s ease-in-out infinite;
+}
+
+@keyframes phone-tab-call {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.phone-tab-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phone-tab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.phone-tab-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9aa6bf;
+  padding: 4px 6px;
+}
+
+.phone-tab-table td {
+  padding: 7px 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: top;
+}
+
+.phone-tab-table tr.is-dim td {
+  opacity: 0.45;
+}
+
+.phone-tab-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.phone-mirror {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.phone-mirror iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.phone-tab-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9aa6bf;
+}
+
+/* Reference tabs are never "someone else's turn": keep them readable. */
+.phone-view.is-waiting .phone-tab-page .phone-view-note {
+  opacity: 1;
+}
+
+.phone-tab-mirror {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

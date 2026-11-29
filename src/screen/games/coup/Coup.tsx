@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { PhoneCard, PhoneView } from "../../../../shared/protocol";
+import type { PhoneCard, PhoneTab, PhoneView } from "../../../../shared/protocol";
 import type { GameProps } from "../types";
-import { CoupTable, type CoupTableState } from "./CoupTable";
+import { CoupTable, REFERENCE, bannerOf, type CoupTableState } from "./CoupTable";
 import {
   ACTIONS,
   CHARACTER_COLOR,
@@ -31,7 +31,7 @@ function displayName(players: GameProps["players"], seat: number): string {
   return info ? info.mii.name || `Player ${info.player}` : `Seat ${seat + 1}`;
 }
 
-export function Coup({ send, subscribe, onExit, players, publish }: GameProps) {
+export function Coup({ send, subscribe, onExit, players, publish, spectators }: GameProps) {
   const names = useMemo(() => players.map((_, i) => displayName(players, i)), [players]);
   const [state, setState] = useState<CoupState>(() =>
     newGame(
@@ -82,6 +82,44 @@ export function Coup({ send, subscribe, onExit, players, publish }: GameProps) {
   // ---------------------------------------------------------------------
   // Phone views: each phone only ever hears about its own influence.
   // ---------------------------------------------------------------------
+  // The same public tabs for every phone: the table, and the cheat sheet.
+  const tabs = useMemo((): PhoneTab[] => {
+    const table = publicView(state);
+    const banner = bannerOf(names, table);
+    const tableTab: PhoneTab = {
+      id: "table",
+      label: "Table",
+      note: [
+        `${banner.headline}${banner.detail ? ` — ${banner.detail}` : ""}`,
+        `Treasury ${table.treasury} coins · Court deck ${table.deckCount} cards`,
+        ...table.log.slice(0, 4).map((line) => `· ${line}`),
+      ].join("\n"),
+      rows: [
+        { header: true, cells: ["Player", "Coins", "Influence", "Lost"] },
+        ...table.seats.map((seat, i) => ({
+          cells: [
+            `${i === state.turn ? "▶ " : ""}${names[i]}`,
+            String(seat.coins),
+            seat.hidden > 0 ? "🂠".repeat(seat.hidden) : "out",
+            seat.revealed.map((c) => CHARACTER_NAME[c]).join(", ") || "—",
+          ],
+          dim: seat.hidden === 0,
+        })),
+      ],
+      mirror: true,
+    };
+    const sheetTab: PhoneTab = {
+      id: "sheet",
+      label: "Cheat sheet",
+      note: "Any character claim can be challenged. With 10+ coins you must Coup. Lose both influences and you're out.",
+      rows: [
+        { header: true, cells: ["Who", "Action", "Counter"] },
+        ...REFERENCE.map((r) => ({ cells: [r.name, r.action, r.counter], color: r.character ? CHARACTER_COLOR[r.character] : "#5b6478" })),
+      ],
+    };
+    return [tableTab, sheetTab];
+  }, [state, names]);
+
   useEffect(() => {
     const roster = playersRef.current;
     const phase = state.phase;
@@ -214,9 +252,9 @@ export function Coup({ send, subscribe, onExit, players, publish }: GameProps) {
         view = { ...base, title, note: "Keep your poker face.", waiting: true };
       }
 
-      sendRef.current({ type: "phone-view", view, to: info.player });
+      sendRef.current({ type: "phone-view", view: { ...view, tabs, mainTab: "Your cards" }, to: info.player });
     });
-  }, [state, names]);
+  }, [state, names, tabs]);
 
   // A short buzz for whoever just became the one who has to act.
   const lastBuzzRef = useRef("");
@@ -283,7 +321,9 @@ export function Coup({ send, subscribe, onExit, players, publish }: GameProps) {
 
   useEffect(() => {
     publish(tableState);
-  }, [tableState, publish]);
+    // A new viewer (a /watch screen, or a phone opening its Table tab)
+    // gets the table straight away rather than at the next heartbeat.
+  }, [tableState, publish, spectators]);
 
   // A mirror that joins mid-game needs something to draw before the next move.
   useEffect(() => {

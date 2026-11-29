@@ -25,7 +25,7 @@ export interface CoupTableState {
   secondsLeft: number | null;
 }
 
-const REFERENCE: { character: Character | null; name: string; action: string; counter: string }[] = [
+export const REFERENCE: { character: Character | null; name: string; action: string; counter: string }[] = [
   { character: null, name: "Anyone", action: "Income: take 1", counter: "—" },
   { character: null, name: "Anyone", action: "Foreign Aid: take 2", counter: "—" },
   { character: null, name: "Anyone", action: "Coup: pay 7, target loses an influence", counter: "—" },
@@ -35,6 +35,21 @@ const REFERENCE: { character: Character | null; name: string; action: string; co
   { character: "ambassador", name: "Ambassador", action: "Exchange: draw 2, return 2", counter: "Blocks stealing" },
   { character: "contessa", name: "Contessa", action: "—", counter: "Blocks assassination" },
 ];
+
+/** The headline and detail line: whose turn it is and what's going on. */
+export function bannerOf(names: string[], table: CoupPublic): { headline: string; detail: string } {
+  let headline = `${names[table.turn]}'s turn`;
+  let detail = "Choosing an action…";
+  if (table.targeting) detail = `Choosing who to ${ACTIONS[table.targeting].label.toLowerCase()}…`;
+  if (table.declared) {
+    headline = describeDeclared(names, table.declared);
+    detail = "";
+  }
+  if (table.block && table.declared) detail = `${names[table.block.blocker]} blocks with the ${CHARACTER_NAME[table.block.character]}`;
+  if (table.phase === "lose" && table.focus !== null) detail = `${names[table.focus]} must give up an influence`;
+  if (table.phase === "exchange") detail = `${names[table.turn]} is choosing which cards to keep`;
+  return { headline, detail };
+}
 
 function nameOf(players: PlayerInfo[], seat: number): string {
   const info = players[seat];
@@ -67,24 +82,10 @@ export function CoupTable({ state, spectating = false }: { state: CoupTableState
   const count = table.seats.length;
 
   // Who the banner is about right now.
-  let headline = `${nameOf(players, table.turn)}'s turn`;
-  let detail = "Choosing an action…";
-  if (table.targeting) {
-    detail = `Choosing who to ${ACTIONS[table.targeting].label.toLowerCase()}…`;
-  }
-  if (table.declared) {
-    headline = describeDeclared(players.map((_, i) => nameOf(players, i)), table.declared);
-    detail = "";
-  }
-  if (table.block && table.declared) {
-    detail = `${nameOf(players, table.block.blocker)} blocks with the ${CHARACTER_NAME[table.block.character]}`;
-  }
-  if (table.phase === "lose" && table.focus !== null) {
-    detail = `${nameOf(players, table.focus)} must give up an influence`;
-  }
-  if (table.phase === "exchange") {
-    detail = `${nameOf(players, table.turn)} is choosing which cards to keep`;
-  }
+  const { headline, detail } = bannerOf(
+    players.map((_, i) => nameOf(players, i)),
+    table,
+  );
 
   const challenge = table.lastChallenge;
   const winnerInfo = table.winner !== null ? players[table.winner] : null;

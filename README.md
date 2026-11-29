@@ -127,6 +127,23 @@ How the games handle multiple players:
   every action. `tools/mock-phone/life.mjs` plays real games through real
   phone pages and a `/watch` mirror.
 
+### Playing from a laptop
+
+Anyone can join by opening `/play/<code>` instead of scanning the QR code.
+On a laptop (a wide screen with a mouse) the controller becomes **laptop
+mode**: the live table on the left (the room's `/watch` mirror, so only
+what everyone may see) and that player's own controller on the right. In
+menus and Mii Select the mouse over the table is the pointer: click is A,
+right-click is B. `?laptop=0` / `?laptop=1` force it off or on, and a "Phone
+layout" button switches back.
+
+Games can also give the phone screen extra **tabs** of public information.
+Coup's phones have *Your cards*, *Table* (who has how many coins and
+influences, what's been lost, what's happening, plus a live mini table) and
+*Cheat sheet* (every character's action and counteraction). The *Your
+cards* tab flashes when you need to answer while you're reading another.
+`tools/mock-phone/laptop.mjs` plays Coup with two phones and a laptop.
+
 ### Keeping it snappy across devices
 
 Everything goes through one room, so the less each device sends, the less

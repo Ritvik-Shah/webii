@@ -1,0 +1,75 @@
+/* Laptop mode: the table on the left, this player's controller on the right. */
+
+.laptop {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  height: 100dvh;
+  background: #0b1020;
+  color: #f4f8ff;
+  overflow: hidden;
+}
+
+.laptop-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.laptop-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  flex: 0 0 auto;
+}
+
+.laptop-frame iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  transform-origin: 0 0;
+  /* The mirror is something to look at, never to click. */
+  pointer-events: none;
+}
+
+.laptop-aim {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+}
+
+.laptop-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #aeb8cc;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.laptop-hint button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #d6def0;
+  font-size: 0.8rem;
+}
+
+.laptop-side {
+  overflow-y: auto;
+  border-left: 2px solid #1d2740;
+  min-height: 0;
+}
+
+/* The controller pages were built for a whole phone screen. */
+.laptop-side .phone-view,
+.laptop-side .wiimote {
+  min-height: 100%;
+}

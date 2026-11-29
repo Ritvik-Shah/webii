@@ -1,13 +1,67 @@
-import { useEffect, useState } from "react";
-import type { PhoneView } from "../../shared/protocol";
+import { useEffect, useRef, useState } from "react";
+import type { PhoneTab, PhoneView } from "../../shared/protocol";
 import "./phone-view.css";
 import PhonePad from "./PhonePad";
+
+/** The room's own /watch mirror, scaled down to fit the phone's width. */
+function MiniTable({ roomCode }: { roomCode: string }) {
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(0.22);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const fit = () => setScale(box.clientWidth / 1600);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="phone-mirror" ref={boxRef} style={{ height: 900 * scale }}>
+      <iframe title="The table" src={`/watch/${roomCode}`} style={{ transform: `scale(${scale})` }} />
+    </div>
+  );
+}
+
+function TabPage({ tab }: { tab: PhoneTab }) {
+  return (
+    <div className="phone-tab-page">
+      {tab.note && <p className="phone-view-note">{tab.note}</p>}
+      {tab.rows && tab.rows.length > 0 && (
+        <table className="phone-tab-table">
+          <tbody>
+            {tab.rows.map((row, i) => (
+              <tr key={i} className={`${row.header ? "is-header" : ""}${row.dim ? " is-dim" : ""}`}>
+                {row.cells.map((cell, k) => {
+                  const Cell = row.header ? "th" : "td";
+                  return (
+                    <Cell key={k}>
+                      {k === 0 && row.color ? (
+                        <span className="phone-tab-chip" style={{ background: row.color }}>
+                          {cell}
+                        </span>
+                      ) : (
+                        cell
+                      )}
+                    </Cell>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
 
 interface PhoneGameViewProps {
   view: PhoneView;
   send: (msg: object) => void;
   roomCode: string;
   player: number;
+  /** Laptop mode already shows the live table beside this panel. */
+  tableShown?: boolean;
 }
 
 /**
@@ -16,7 +70,21 @@ interface PhoneGameViewProps {
  * nothing but the presentation, so a new card or party game needs no new
  * phone code at all.
  */
-export default function PhoneGameView({ view, send, roomCode, player }: PhoneGameViewProps) {
+export default function PhoneGameView({ view, send, roomCode, player, tableShown = false }: PhoneGameViewProps) {
+  // Laptops already have the live table on screen; a tab that's only the
+  // table would be a second copy of it.
+  const tabs = (view.tabs ?? []).filter((t) => !(tableShown && t.mirror));
+  const [tabId, setTabId] = useState("main");
+  const activeTab = tabs.find((t) => t.id === tabId) ?? null;
+  // The live table is loaded the first time it's opened and then kept, so
+  // flipping back to it shows the table at once rather than a blank mirror
+  // waiting for its next update.
+  const [mirrorLoaded, setMirrorLoaded] = useState(false);
+  useEffect(() => {
+    if (activeTab?.mirror) setMirrorLoaded(true);
+  }, [activeTab?.mirror]);
+  // The main view wants an answer: flag its tab if you're looking elsewhere.
+  const needsYou = !view.waiting && !!(view.actions?.length || view.choices?.length || view.input || view.slider);
   const [text, setText] = useState("");
   const [amount, setAmount] = useState(view.slider?.value ?? 0);
   // A fresh prompt should not inherit the previous one's typing.
@@ -50,6 +118,28 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
         </button>
       </div>
 
+      {tabs.length > 0 && (
+        <div className="phone-tabs" role="tablist">
+          <button role="tab" className={`phone-tab${activeTab ? "" : " is-on"}${activeTab && needsYou ? " is-calling" : ""}`} onClick={() => setTabId("main")}>
+            {view.mainTab ?? "You"}
+          </button>
+          {tabs.map((t) => (
+            <button key={t.id} role="tab" className={`phone-tab${activeTab?.id === t.id ? " is-on" : ""}`} onClick={() => setTabId(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {activeTab && <TabPage tab={activeTab} />}
+      {mirrorLoaded && tabs.some((t) => t.mirror) && (
+        <div className="phone-tab-mirror" style={{ display: activeTab?.mirror ? undefined : "none" }}>
+          <MiniTable roomCode={roomCode} />
+          <p className="phone-tab-hint">The live table, as the TV shows it. Turn your phone sideways for a bigger view.</p>
+        </div>
+      )}
+      {activeTab ? null : (
+      <>
       {view.title && <h1 className="phone-view-title">{view.title}</h1>}
       {view.subtitle && <p className="phone-view-subtitle">{view.subtitle}</p>}
       {(view.stats ?? view.pad?.stats ?? []).length > 0 && (
@@ -158,6 +248,8 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
       )}
 
       {view.pad && <PhonePad pad={view.pad} send={send} disabled={view.waiting} />}
+      </>
+      )}
     </div>
   );
 }

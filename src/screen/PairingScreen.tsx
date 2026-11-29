@@ -100,7 +100,7 @@ export function PairingScreen({
             : `Player ${hostPlayer}: press A to start${canKick ? " · point at a seat and press B to remove that player" : ""}`}
       </p>
       <p className="pairing-hint">
-        Scan the QR code with your phone, or visit {location.host}/play and type the code in by hand.
+        Scan the QR code with your phone, or open {location.host}/play/{roomCode} on a phone or laptop.
         <br />
         Watching from elsewhere? Open {location.host}/watch/{roomCode} for a second screen.
       </p>

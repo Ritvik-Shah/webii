@@ -202,6 +202,22 @@ export interface PhonePad {
   progress?: { label: string; value: number };
 }
 
+/**
+ * An extra page beside the phone's main view ("Your cards"): a summary of
+ * the table, a rules cheat sheet. Only ever public information -- the
+ * private stuff stays on the main view.
+ */
+export interface PhoneTab {
+  id: string;
+  label: string;
+  /** Shown at the top of the tab, line breaks kept. */
+  note?: string;
+  /** A small table. A row marked `header` is drawn as column headings. */
+  rows?: { cells: string[]; color?: string; header?: boolean; dim?: boolean }[];
+  /** Also show the room's live table (the /watch mirror) in this tab. */
+  mirror?: boolean;
+}
+
 export interface PhoneView {
   title?: string;
   subtitle?: string;
@@ -220,6 +236,10 @@ export interface PhoneView {
    * nothing reads them, and with a full room that traffic is what makes
    * everyone's input and the /watch mirror lag. */
   pointer?: boolean;
+  /** Extra tabs beside the main view, e.g. the table and a cheat sheet. */
+  tabs?: PhoneTab[];
+  /** What the main view's tab is called when there are tabs. */
+  mainTab?: string;
   /** Short facts shown as chips under the title: stats, money, energy. */
   stats?: { label: string; value: string }[];
   /** Thumbstick plus face buttons; drawn under everything else. */

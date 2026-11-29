@@ -3,9 +3,11 @@ import { requestMotionPermission } from "../lib/motionPermission";
 
 interface PermissionGateProps {
   onGranted: () => void;
+  /** Joining from a laptop: there's no motion to enable. */
+  laptop?: boolean;
 }
 
-export default function PermissionGate({ onGranted }: PermissionGateProps) {
+export default function PermissionGate({ onGranted, laptop = false }: PermissionGateProps) {
   const [error, setError] = useState<string | null>(null);
 
   async function handleTap() {
@@ -20,9 +22,13 @@ export default function PermissionGate({ onGranted }: PermissionGateProps) {
   return (
     <div className="permission-gate">
       <h1>Webii Remote</h1>
-      <p>This turns your phone into a motion controller.</p>
+      <p>
+        {laptop
+          ? "On a laptop you'll see the table beside your controller, and point with the mouse."
+          : "This turns your phone into a motion controller."}
+      </p>
       <button className="permission-button" onClick={handleTap}>
-        Tap to enable motion
+        {laptop ? "Tap to join the game" : "Tap to enable motion"}
       </button>
       {error && <p className="permission-error">{error}</p>}
     </div>

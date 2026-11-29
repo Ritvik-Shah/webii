@@ -1,0 +1,298 @@
+/* Cops & Robbers: the city fills the screen under a slim scoreboard. */
+
+.cops-root {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #141c14;
+  color: #f4f8ff;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+.cops-bar {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1.6fr;
+  gap: 14px;
+  align-items: start;
+  padding: 8px 14px;
+  background: linear-gradient(#0e1320, #141c2c);
+  border-bottom: 3px solid #2a3550;
+  z-index: 2;
+}
+
+.cops-team-head {
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.cops-team-head span {
+  margin-left: 8px;
+  color: #b8c3da;
+  font-size: 0.78rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cops-team.is-robber .cops-team-head {
+  text-align: right;
+}
+
+.cops-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cops-team.is-robber .cops-chips {
+  justify-content: flex-end;
+}
+
+.cops-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid transparent;
+  min-width: 0;
+}
+
+.cops-chip.is-cop {
+  border-color: #2f6fe0;
+}
+
+.cops-chip.is-robber {
+  border-color: #d8402f;
+}
+
+.cops-chip.is-jailed {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.cops-chip-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.cops-chip-name {
+  font-size: 0.88rem;
+}
+
+.cops-chip-line {
+  font-size: 0.72rem;
+  color: #c9d3e8;
+  white-space: nowrap;
+}
+
+.cops-center {
+  text-align: center;
+  min-width: 200px;
+}
+
+.cops-clock {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.cops-clock.is-low {
+  color: #ff7a6a;
+  animation: cops-pulse 1s ease-in-out infinite;
+}
+
+@keyframes cops-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.cops-free {
+  font-size: 0.82rem;
+  color: #c9d3e8;
+  margin-top: 2px;
+}
+
+.cops-free strong {
+  color: #ff9a8a;
+  font-size: 1rem;
+}
+
+.cops-world {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cops-world canvas {
+  display: block;
+}
+
+.cops-feed {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  max-width: 46%;
+  pointer-events: none;
+}
+
+.cops-feed li {
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: rgba(10, 14, 24, 0.82);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-left: 5px solid #8892a8;
+}
+
+.cops-feed li:first-child {
+  font-size: 1.05rem;
+}
+
+.cops-feed li.is-cop {
+  border-left-color: #2f6fe0;
+}
+
+.cops-feed li.is-robber {
+  border-left-color: #d8402f;
+}
+
+/* ---------- Full-screen moments ---------- */
+
+.cops-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(8, 12, 20, 0.78);
+  text-align: center;
+  padding: 24px;
+}
+
+.cops-overlay h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+.cops-sub {
+  font-size: 1.25rem;
+  color: #d6def0;
+  margin: 0;
+  max-width: 900px;
+}
+
+.cops-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: min(1200px, 94%);
+}
+
+.cops-teams section {
+  border-radius: 18px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.cops-teams section.is-cop {
+  border: 3px solid #2f6fe0;
+}
+
+.cops-teams section.is-robber {
+  border: 3px solid #d8402f;
+}
+
+.cops-teams h2 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.cops-roster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 14px 8px 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.cops-teams ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #c9d3e8;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cops-start {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffd86b;
+  margin: 0;
+}
+
+.cops-countdown {
+  background: rgba(8, 12, 20, 0.35);
+}
+
+.cops-countdown div {
+  font-size: 14rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.cops-final.is-cop h1 {
+  color: #7fb0ff;
+}
+
+.cops-final.is-robber h1 {
+  color: #ff9a8a;
+}
+
+.cops-results {
+  border-collapse: collapse;
+  font-size: 1.1rem;
+  min-width: 560px;
+}
+
+.cops-results th {
+  font-size: 0.85rem;
+  color: #aeb8cc;
+  text-transform: uppercase;
+  padding: 10px 14px 4px;
+}
+
+.cops-results td {
+  padding: 5px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+}
+
+.cops-results td:first-child {
+  text-align: left;
+}

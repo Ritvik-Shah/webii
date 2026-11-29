@@ -53,7 +53,16 @@ function angleDelta(current: number, center: number): number {
  *
  * No-ops when `send` is undefined (e.g. motion permission not yet granted,
  * or the room socket is disconnected). */
-export function useMotionStream(send: ((msg: ControllerMessage) => void) | undefined): MotionStreamHandle {
+export function useMotionStream(
+  send: ((msg: ControllerMessage) => void) | undefined,
+  /** Keep listening (and keep the calibration) but send nothing: the phone
+   * is showing a game's own screen, which never uses the pointer. Each
+   * phone streams ~60 messages a second otherwise, and with a full room
+   * that traffic is exactly what makes everyone else's input lag. */
+  paused = false,
+): MotionStreamHandle {
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
   const centerRef = useRef<OrientationSnapshot | null>(null);
   const latestOrientationRef = useRef<OrientationSnapshot | null>(null);
   const latestSampleRef = useRef<RawSample | null>(null);
@@ -108,6 +117,7 @@ export function useMotionStream(send: ((msg: ControllerMessage) => void) | undef
     window.addEventListener("devicemotion", handleMotion);
 
     const interval = setInterval(() => {
+      if (pausedRef.current) return;
       const current = latestOrientationRef.current;
       const center = centerRef.current;
       if (current && center) {

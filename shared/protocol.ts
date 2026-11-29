@@ -88,6 +88,14 @@ export interface MotionMessage {
   sample: MotionSample;
 }
 
+/** An analog thumbstick on a phone game pad: -1..1 on each axis, +y down.
+ * Sent when it moves (throttled) and once with 0,0 on release. */
+export interface StickMessage {
+  type: "stick";
+  x: number;
+  y: number;
+}
+
 export interface PingMessage {
   type: "ping";
   t: number;
@@ -105,6 +113,7 @@ export type ControllerMessage =
   | ButtonMessage
   | MotionMessage
   | PhoneActionMessage
+  | StickMessage
   | PingMessage
   | PongMessage;
 
@@ -167,6 +176,32 @@ export interface PhoneSlider {
   submitLabel: string;
 }
 
+/** A big round face button on a game pad. Pressing it sends an `action`
+ * with its id, like any other phone button. */
+export interface PhonePadButton {
+  id: string;
+  label: string;
+  /** Small second line, e.g. "x2" or "ready in 3s". */
+  sub?: string;
+  color?: string;
+  disabled?: boolean;
+}
+
+/**
+ * A live game pad: a thumbstick on the left and up to four face buttons on
+ * the right, for games where the phone drives a character around the TV
+ * rather than picking from a menu.
+ */
+export interface PhonePad {
+  buttons: PhonePadButton[];
+  /** Tints the stick and the role banner. */
+  accent?: string;
+  /** Short facts shown as chips above the pad: cash, items, upgrades. */
+  stats?: { label: string; value: string }[];
+  /** A bar for something in progress (a robbery, a jailbreak). */
+  progress?: { label: string; value: number };
+}
+
 export interface PhoneView {
   title?: string;
   subtitle?: string;
@@ -180,6 +215,13 @@ export interface PhoneView {
   choices?: PhoneChoice[];
   input?: PhoneInput;
   slider?: PhoneSlider;
+  /** This screen still aims the remote at the TV (Mii Island's host). By
+   * default a phone showing a game view stops streaming pointer and motion:
+   * nothing reads them, and with a full room that traffic is what makes
+   * everyone's input and the /watch mirror lag. */
+  pointer?: boolean;
+  /** Thumbstick plus face buttons; drawn under everything else. */
+  pad?: PhonePad;
   /** Dims the whole view: it is somebody else's turn. */
   waiting?: boolean;
 }

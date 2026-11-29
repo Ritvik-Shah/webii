@@ -46,6 +46,16 @@ of Coup, each phone deciding from nothing but its own screen:
 node tools/mock-phone/coup.mjs http://localhost:4173 4 2   # 4 players, 2 games
 ```
 
+`cops.mjs` plays Cops & Robbers: every phone is steered by a bot that
+sees only what a player would (the city, from the `/watch` mirror's own
+snapshots), moving with the stick and tapping its pad buttons. It also drags
+the real thumbstick, and times how long a stick push takes to show up on
+the mirror:
+
+```sh
+node tools/mock-phone/cops.mjs http://localhost:4173 6 2 5   # 6 players, 2 rounds, 5 minutes
+```
+
 Against the local runtime, use `npm run build && npx vite preview` rather
 than `npm run dev`: several phones each streaming pointer + motion at 30 Hz
 back the dev room up until a button press takes seconds. For the same

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { PhoneView } from "../../shared/protocol";
 import "./phone-view.css";
+import PhonePad from "./PhonePad";
 
 interface PhoneGameViewProps {
   view: PhoneView;
@@ -31,7 +32,7 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
   }
 
   return (
-    <div className={`phone-view${view.waiting ? " is-waiting" : ""}`}>
+    <div className={`phone-view${view.waiting ? " is-waiting" : ""}${view.pad ? " has-pad" : ""}`}>
       <div className="phone-view-bar">
         <span>Room {roomCode}</span>
         <span className="phone-view-player">Player {player}</span>
@@ -51,6 +52,16 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
 
       {view.title && <h1 className="phone-view-title">{view.title}</h1>}
       {view.subtitle && <p className="phone-view-subtitle">{view.subtitle}</p>}
+      {view.pad?.stats && view.pad.stats.length > 0 && (
+        <div className="phone-pad-stats">
+          {view.pad.stats.map((stat) => (
+            <span key={stat.label} className="phone-pad-stat">
+              <small>{stat.label}</small>
+              <strong>{stat.value}</strong>
+            </span>
+          ))}
+        </div>
+      )}
       {view.note && <p className="phone-view-note">{view.note}</p>}
 
       {view.cards && view.cards.length > 0 && (
@@ -145,6 +156,8 @@ export default function PhoneGameView({ view, send, roomCode, player }: PhoneGam
           ))}
         </div>
       )}
+
+      {view.pad && <PhonePad pad={view.pad} send={send} disabled={view.waiting} />}
     </div>
   );
 }

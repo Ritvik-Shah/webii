@@ -74,6 +74,46 @@ How the games handle multiple players:
   `src/screen/games/coup/rules.ts` and are tested by
   `node tools/coup-rules-test.mts`; `tools/mock-phone/coup.mjs` plays full
   games with real phone pages.
+- **Cops & Robbers** — a top-down open city, 2-10 players, everyone moving at
+  once. Roughly one cop per three robbers (1 cop up to 5 players, 2 for 6-9,
+  3 for 10). Each phone becomes a game pad: a thumbstick plus face buttons,
+  and the player's role, cash, gear and upgrades.
+  - **Robbers** win by keeping at least one of the crew free until the clock
+    runs out (3, 5, 10 or 15 minutes, chosen by player 1; 15 is the default).
+    They rob stores and the bank by holding still at the door, pickpocket
+    pedestrians, buy Sneakers / Smoke Bombs / Disguises at Hideout Supply,
+    stash cash at the Hideout (carried cash slows you down and is seized on
+    arrest), hop fences cops have to go round, Dash, and break their crew out
+    at the jail door.
+  - **Cops** win the moment every robber is in jail at once. They cuff a
+    robber by tapping Cuff right beside them, stop any robbery or jailbreak
+    they reach (even if the robber gets away), and every few crimes stopped
+    upgrades their weapon: Taser (slows), Net Gun, Stun Cannon (both hold a
+    robber still for a moment). Donut Shop: sugar rush.
+  - Jail isn't forever: 45 seconds, plus 10 per wanted star.
+
+  The rules are a plain simulation in `src/screen/games/cops/sim.ts`, tested
+  by `node tools/cops-sim-test.mts`, which also plays whole bot rounds at
+  every table size and prints a balance report. `tools/mock-phone/cops.mjs`
+  plays real rounds through real phone pages and a `/watch` mirror, and
+  measures thumb-to-mirror latency.
+
+### Keeping it snappy across devices
+
+Everything goes through one room, so the less each device sends, the less
+everyone waits:
+
+- A phone showing a game's own screen (cards, buttons, a game pad) stops
+  streaming motion and pointer, which is otherwise about 60 messages a second
+  per phone. Mii Island's host is the exception (`pointer: true` on the view).
+- The game pad's stick sends only when it moves, at most 30 times a second,
+  and a release goes out at once.
+- Cops & Robbers sends `/watch` the full state 4 times a second and, in
+  between, 30 position frames a second of flat number arrays (~0.5 KB with
+  ten players). The mirror draws a hair behind live and interpolates, so it
+  glides instead of stepping.
+- The host steps the game on a fixed 60 Hz timer, so a TV tab that isn't
+  being painted doesn't stall the game for everyone else.
 
 Bowling is a real 3D scene (three.js): a regulation-dimension lane with
 gutters, pin deck, pit, masking units and neighbouring lanes, Miis rebuilt

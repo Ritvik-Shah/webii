@@ -196,3 +196,163 @@
   color: #fff;
   font-size: 1.05rem;
 }
+
+/* ---------- Game pad: thumbstick + face buttons ---------- */
+
+.phone-view.has-pad {
+  --pad-accent: #3b82c4;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.phone-view.has-pad .phone-view-choices,
+.phone-view.has-pad .phone-view-actions {
+  margin-top: 0;
+}
+
+.phone-view.has-pad .phone-action,
+.phone-view.has-pad .phone-choice {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+.phone-view.is-waiting .phone-pad {
+  opacity: 0.5;
+}
+
+.phone-pad-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.phone-pad-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  line-height: 1.15;
+}
+
+.phone-pad-stat small {
+  font-size: 0.68rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.phone-pad-stat strong {
+  font-size: 1.05rem;
+}
+
+.phone-pad {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phone-pad-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.phone-pad-progress-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.phone-pad-progress-bar > div {
+  height: 100%;
+  background: var(--pad-accent);
+  transition: width 0.15s linear;
+}
+
+.phone-pad-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phone-stick {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(44vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0 40%, rgba(255, 255, 255, 0.14) 41% 100%);
+  border: 3px solid color-mix(in srgb, var(--pad-accent) 70%, white);
+  touch-action: none;
+}
+
+.phone-stick.is-disabled {
+  opacity: 0.4;
+}
+
+.phone-stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pad-accent) 55%, white), var(--pad-accent));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.phone-pad-buttons {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 200px;
+}
+
+.phone-pad-buttons.is-1 {
+  grid-template-columns: 1fr;
+}
+
+.phone-pad-button {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  background: #35415c;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  line-height: 1.05;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+}
+
+.phone-pad-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.phone-pad-button:disabled {
+  opacity: 0.35;
+}
+
+.phone-pad-button-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.phone-pad-button-sub {
+  font-size: 0.68rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}

@@ -30,6 +30,8 @@ import {
   type UnoMirrorState,
 } from "./games/MirrorViews";
 import { CoupTable, type CoupTableState } from "./games/coup/CoupTable";
+import { CopsSpectator } from "./games/cops/CopsSpectator";
+import { COPS_FRAME_VIEW, type FrameSnapshot as CopsFrame, type FullSnapshot as CopsFull } from "./games/cops/wire";
 import type { IslandSnapshot } from "./games/island/IslandView";
 import { FishingSpectator } from "./games/fishing/FishingSpectator";
 import type { FishingSnapshot } from "./games/fishing/Fishing";
@@ -83,6 +85,8 @@ export function SpectatorApp() {
   // -- positions are a few hundred bytes, the island is sixteen kilobytes --
   // so, like the cursor, the movement is kept apart and merged at render.
   const [islandWalk, setIslandWalk] = useState<IslandWalkSnapshot | null>(null);
+  // Cops & Robbers splits its movement out the same way.
+  const [copsFrame, setCopsFrame] = useState<CopsFrame | null>(null);
   const [presence, setPresence] = useState<PresenceMessage | null>(null);
 
   const onMessage = useCallback((msg: PresenceMessage | ScreenMessage) => {
@@ -93,6 +97,7 @@ export function SpectatorApp() {
     if (isSnapshot(msg)) {
       if (msg.view === "cursor") setCursors((msg.state as { cursors: { player: number; x: number; y: number }[] }).cursors ?? []);
       else if (msg.view === "game:island-walk") setIslandWalk(msg.state as IslandWalkSnapshot);
+      else if (msg.view === COPS_FRAME_VIEW) setCopsFrame(msg.state as CopsFrame);
       else setSnapshot(msg);
     }
   }, []);
@@ -163,6 +168,10 @@ export function SpectatorApp() {
 
     if (snapshot?.view === "game:coup") {
       return <CoupTable state={snapshot.state as CoupTableState} spectating />;
+    }
+
+    if (snapshot?.view === "game:cops" && (snapshot.state as CopsFull)?.kind === "full") {
+      return <CopsSpectator full={snapshot.state as CopsFull} frame={copsFrame} />;
     }
 
     if (snapshot?.view === "game:poker") {
@@ -249,9 +258,9 @@ export function SpectatorApp() {
   return (
     <>
       {content}
-      {/* Coup is played entirely on the phones, but their motion stream keeps
-          running underneath -- so the cursors would just wander over the table. */}
-      {snapshot?.view !== "game:coup" && cursors.map((point) => (
+      {/* Coup and Cops & Robbers are played on the phones' own screens, so a
+          pointer would only wander over the table. */}
+      {snapshot?.view !== "game:coup" && snapshot?.view !== "game:cops" && cursors.map((point) => (
         <Cursor
           key={point.player}
           x={point.x}

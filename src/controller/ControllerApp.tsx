@@ -112,7 +112,10 @@ export default function ControllerApp() {
     onRejected,
   });
 
-  const { recenter } = useMotionStream(permission === "granted" ? send : undefined);
+  // A game's own phone screen (cards, buttons, a thumbstick) doesn't use the
+  // pointer, so the motion stream goes quiet while one is up -- unless the
+  // view says it still aims at the TV.
+  const { recenter } = useMotionStream(permission === "granted" ? send : undefined, phoneView !== null && !phoneView.pointer);
 
   const handleRecenter = useCallback(() => {
     recenter();

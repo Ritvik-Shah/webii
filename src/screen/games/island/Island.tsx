@@ -195,7 +195,9 @@ export function Island({ send, subscribe, players, publish, spectators }: GamePr
       const nav = navsRef.current[info.player] ?? ROOT;
       // Pure and cheap, so it is simply recomputed every render and only
       // sent when it actually differs from what that phone is showing.
-      const view = phoneViewFor(island, info.player, info.player === playersRef.current[0]?.player, nav);
+      const isHost = info.player === playersRef.current[0]?.player;
+      // The host still steers the island cursor with their remote.
+      const view = { ...phoneViewFor(island, info.player, isHost, nav), pointer: isHost };
       const json = JSON.stringify(view);
       if (lastSent.current.get(info.player) === json) continue;
       lastSent.current.set(info.player, json);

@@ -200,6 +200,8 @@ export interface PhonePad {
   stats?: { label: string; value: string }[];
   /** A bar for something in progress (a robbery, a jailbreak). */
   progress?: { label: string; value: number };
+  /** Buttons only, big: for mashing and for picking colours. */
+  noStick?: boolean;
 }
 
 /**

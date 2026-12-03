@@ -91,7 +91,8 @@ export default function PhonePad({ pad, send, disabled }: PhonePadProps) {
           </div>
         </div>
       )}
-      <div className="phone-pad-controls">
+      <div className={`phone-pad-controls${pad.noStick ? " is-buttons-only" : ""}`}>
+        {!pad.noStick && (
         <div
           ref={baseRef}
           className={`phone-stick${disabled ? " is-disabled" : ""}`}
@@ -117,6 +118,7 @@ export default function PhonePad({ pad, send, disabled }: PhonePadProps) {
             style={{ transform: `translate(calc(-50% + ${knob.x * 34}%), calc(-50% + ${knob.y * 34}%))` }}
           />
         </div>
+        )}
         <div className={`phone-pad-buttons is-${Math.min(6, pad.buttons.length)}`}>
           {pad.buttons.slice(0, 6).map((button) => (
             <button

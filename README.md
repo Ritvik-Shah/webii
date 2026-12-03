@@ -127,6 +127,31 @@ How the games handle multiple players:
   every action. `tools/mock-phone/life.mjs` plays real games through real
   phone pages and a `/watch` mirror.
 
+- **Star Rally** — an original party board game for 2-8 players. Roll a die
+  (1-10) on your phone and walk the board: blue +3 coins, red −3, ? a
+  surprise, 🛒 a shop, 🍀 a freebie, and a fork where you choose the long
+  safe road or the short risky cut. Walk past the ⭐ with 20 coins to buy it,
+  then it moves. Items: Double Die, Pick Die, Coin Grabber, Warp.
+  - **A minigame after every round,** played on the phones: Tap Sprint, Quick
+    Draw, Light Show, Hot Potato, Coin Shower (thumbstick), Star Count, and Tug
+    of War. The colours people landed on can split them into 2-vs-2 or
+    1-vs-the-rest (team scores are per person, so one against three is fair);
+    otherwise it's everyone for themselves. Minigames pay the most coins.
+  - **The Final Frenzy:** the last few turns double blue and red spaces, and
+    whoever is last gets a 10-coin comeback boost.
+  - **Bonus stars at the end,** announced from the start and all earned:
+    most minigame coins, most coins held at once, most ? spaces.
+  - 5, 10 or 15 turns. `/watch` shows the board and every minigame.
+
+  The rules are pure (`src/screen/games/rally/board.ts`,
+  `minigames.ts`) and tested by `node tools/rally-test.mts`;
+  `tools/mock-phone/rally.mjs` plays whole games on mock phones, including
+  every phone dropping its connection at once.
+
+  If every phone disconnects at the same moment, the TV now holds the game
+  for 20 seconds ("Waiting for the phones to reconnect…") instead of
+  dropping straight back to the lobby.
+
 ### Playing from a laptop
 
 Anyone can join by opening `/play/<code>` instead of scanning the QR code.

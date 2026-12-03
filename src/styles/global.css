@@ -1127,3 +1127,19 @@ a {
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* Every phone dropped at once: hold the game and say so. */
+.screen-reconnecting {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(16, 24, 40, 0.92);
+  color: #ffd84a;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}

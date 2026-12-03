@@ -23,6 +23,7 @@ import { Poker } from "./games/poker/Poker";
 import { Coup } from "./games/coup/Coup";
 import { Cops } from "./games/cops/Cops";
 import { Life } from "./games/life/Life";
+import { Rally } from "./games/rally/Rally";
 import { Quiplash } from "./games/party/Quiplash";
 import { Fibbage } from "./games/party/Fibbage";
 import { FakinIt } from "./games/party/FakinIt";
@@ -52,6 +53,7 @@ const GAME_SCREENS: Record<string, ComponentType<GameProps>> = {
   coup: Coup,
   cops: Cops,
   life: Life,
+  rally: Rally,
   quiplash: Quiplash,
   fibbage: Fibbage,
   fakinit: FakinIt,
@@ -60,6 +62,9 @@ const GAME_SCREENS: Record<string, ComponentType<GameProps>> = {
   "nes-2": NesGame2,
   "nds-channel": NdsChannel,
 };
+
+/** How long a room may look empty before the TV gives up and goes back to the lobby. */
+const EMPTY_ROOM_GRACE_MS = 20000;
 
 type ScreenView =
   | { kind: "lobby" }
@@ -280,16 +285,21 @@ export function ScreenApp() {
     });
   }, [view.kind, hostPlayer, subscribe]);
 
-  // Everyone left: fall back to the lobby so the room can be re-joined.
+  // Everyone left: fall back to the lobby so the room can be re-joined --
+  // but not instantly. Every phone dropping at once is usually a blip (the
+  // Wi-Fi hiccuped, the room's sockets were recycled) and they're back in a
+  // second or two; throwing the game away on the spot lost whole matches.
   useEffect(() => {
-    if (players.length === 0 && view.kind !== "lobby") setView({ kind: "lobby" });
+    if (players.length > 0 || view.kind === "lobby") return;
+    const timer = window.setTimeout(() => setView({ kind: "lobby" }), EMPTY_ROOM_GRACE_MS);
+    return () => window.clearTimeout(timer);
   }, [players.length, view.kind]);
 
   const renderMain = () => {
     if (roomCode === null) {
       return <div className="screen-loading">Loading Webii…</div>;
     }
-    if (view.kind === "lobby" || players.length === 0) {
+    if (view.kind === "lobby") {
       return (
         <PairingScreen
           roomCode={roomCode}
@@ -358,6 +368,9 @@ export function ScreenApp() {
         </div>
       )}
       {players.length > 0 && <DebugOverlay subscribe={subscribe} />}
+      {players.length === 0 && view.kind !== "lobby" && roomCode !== null && (
+        <div className="screen-reconnecting">Waiting for the phones to reconnect…</div>
+      )}
     </div>
   );
 }

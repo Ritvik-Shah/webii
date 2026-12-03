@@ -64,6 +64,14 @@ tapping through its menus; then everyone ages up to the end:
 node tools/mock-phone/life.mjs http://localhost:4173 5 30   # 5 players, 30 played years
 ```
 
+`rally.mjs` plays Star Rally: rolling, the fork, the shop, items, buying
+stars, and every minigame, each player acting on their phone and on what
+the TV shows (it watches Light Show's flashes and counts Star Count's stars):
+
+```sh
+node tools/mock-phone/rally.mjs http://localhost:4173 4 10   # 4 players, 10 turns
+```
+
 Against the local runtime, use `npm run build && npx vite preview` rather
 than `npm run dev`: several phones each streaming pointer + motion at 30 Hz
 back the dev room up until a button press takes seconds. For the same
